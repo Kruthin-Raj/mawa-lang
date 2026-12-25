@@ -1,0 +1,13 @@
+{
+  "name": "mawalang",
+  "version": "0.1.0",
+  "description": "A small programming language with Telugu meme keywords",
+  "type": "module",
+  "bin": { "mawa": "bin/mawa.js" },
+  "exports": "./src/index.js",
+  "files": ["bin", "src", "examples"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "keywords": ["programming-language", "interpreter", "telugu", "meme"],
+  "license": "MIT"
+}

@@ -1,0 +1,15 @@
+# Multiples of 3 say Mawa, multiples of 5 say Thaggedele
+mawa n = 1
+
+thaggedele n <= 15 {
+  okavela n % 15 == 0 {
+    cheppu "Mawa Thaggedele!"
+  } lekapothe okavela n % 3 == 0 {
+    cheppu "Mawa"
+  } lekapothe okavela n % 5 == 0 {
+    cheppu "Thaggedele"
+  } lekapothe {
+    cheppu n
+  }
+  n = n + 1
+}

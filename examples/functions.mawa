@@ -1,0 +1,13 @@
+pani factorial(n) {
+  okavela n <= 1 { icchey 1 }
+  icchey n * factorial(n - 1)
+}
+
+cheppu "5 factorial =", factorial(5)
+
+mawa n = 1
+thaggedele nijam {
+  okavela factorial(n) > 1000 { chaalu }
+  n = n + 1
+}
+cheppu "First factorial above 1000 is for", n

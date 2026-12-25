@@ -1,0 +1,10 @@
+mawa score = 0
+
+thaggedele score < 3 {
+  okavela score == 1 {
+    cheppu "Idhi kadha kavalsindi!"
+  } lekapothe {
+    cheppu score
+  }
+  score = score + 1
+}

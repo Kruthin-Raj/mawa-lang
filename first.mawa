@@ -1,0 +1,15 @@
+mawa name = "Ravi"
+mawa count = 1
+
+pani greet(person) {
+  icchey "Namaste " + person
+}
+
+thaggedele count <= 3 {
+  okavela count == 2 {
+    cheppu "Thaggedele!"
+  } lekapothe {
+    cheppu greet(name), count
+  }
+  count = count + 1
+}
