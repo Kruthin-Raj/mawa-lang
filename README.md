@@ -1,53 +1,84 @@
-# MawaLang
+<h1 align="center">MawaLang</h1>
 
-**A small programming language with Telugu meme keywords.**
+<p align="center">
+  <a href="https://www.npmjs.com/package/mawalang"><img src="https://img.shields.io/npm/v/mawalang" alt="npm version"></a>
+</p>
 
-[![npm](https://img.shields.io/npm/v/mawalang)](https://www.npmjs.com/package/mawalang)
+**A small programming language with Telugu meme keywords, built from scratch in JavaScript.**
+Create a variable with `mawa`, loop with `thaggedele`, and stop with `chaalu`.
 
-```
-mawa score = 0
+**[Get it on npm](https://www.npmjs.com/package/mawalang)**
 
-thaggedele score < 3 {
-  okavela score == 1 {
-    cheppu "Idhi kadha kavalsindi!"
-  } lekapothe {
-    cheppu score
-  }
-  score = score + 1
-}
-```
+| The program | What it prints |
+| --- | --- |
+| <pre>mawa score = 0<br><br>thaggedele score &lt; 3 {<br>  okavela score == 1 {<br>    cheppu "Idhi kadha kavalsindi!"<br>  } lekapothe {<br>    cheppu score<br>  }<br>  score = score + 1<br>}</pre> | <pre>0<br>Idhi kadha kavalsindi!<br>2</pre> |
 
-```
-0
-Idhi kadha kavalsindi!
-2
-```
+## At a glance
 
-## Install
+| | |
+| --- | --- |
+| **Type** | Interpreted programming language |
+| **Platform** | Anything that runs Node.js 18 or newer |
+| **Language** | JavaScript, about 540 lines |
+| **Libraries** | None |
+| **Tests** | 12, run with `npm test` |
+| **Status** | Version 0.1.0, released on npm, December 2026 |
 
-Needs [Node.js](https://nodejs.org) 18 or newer.
+## Features
+
+- Variables, `if` / `else`, loops and `break`
+- Functions that can call themselves and remember the variables around them
+- Error messages in Telugu with a plain English hint, pointing at the exact spot
+- A prompt that remembers your variables and accepts blocks over several lines
+- Variable names in Telugu script: `mawa పేరు = "Ravi"`
+- Can be used from your own JavaScript code
+
+## How it works
+
+- **Lexer.** Reads the source code and splits it into tokens: words, numbers, text and symbols. Each token keeps its line and column.
+- **Parser.** A recursive-descent parser turns the tokens into a syntax tree, and decides which operators go first.
+- **Interpreter.** Walks the tree and runs it directly. Every block and function call gets its own scope, linked to the one around it.
+- **Errors.** Because every token knows its position, a mistake can be shown with the line and a `^` under it.
+- **Prompt.** When a block is not finished, it waits for more lines instead of showing an error.
+- **One place for all the words.** Change a word in `src/keywords.js`, and the language changes with it.
+
+| Where | What is in it |
+| --- | --- |
+| `src/keywords.js` | All the words of the language |
+| `src/lexer.js` | Source code to tokens |
+| `src/parser.js` | Tokens to syntax tree |
+| `src/interpreter.js` | Runs the syntax tree |
+| `src/errors.js` | The error messages |
+| `src/repl.js` | The prompt |
+| `bin/mawa.js` | The `mawa` command |
+| `examples/` | Example programs, including FizzBuzz |
+
+## Install and run
 
 ```
 npm install -g mawalang
 ```
 
-| Command | What it does |
-|---|---|
-| `mawa hello.mawa` | Run a file |
-| `mawa` | Open the prompt |
-| `mawa --version` | Show the version |
-| `mawa --help` | Show the commands |
+Then type one of these:
 
-## Features
+| Type | You get |
+| --- | --- |
+| `mawa hello.mawa` | Runs the file |
+| `mawa` | The prompt. Type `chaalu` to leave |
+| `mawa --version` | The version |
+| `mawa --help` | The list of commands |
 
-- Variables, `if` / `else`, loops and `break`
-- Functions with recursion and closures
-- Error messages in Telugu with a plain English hint, pointing at the exact spot
-- A prompt that remembers your variables and accepts blocks over several lines
-- Variable names can be in Telugu script: `mawa పేరు = "Ravi"`
-- No dependencies
+To work on the language itself:
 
-## Words
+```
+git clone https://github.com/Kruthin-Raj/mawa-lang.git
+cd mawa-lang
+npm test
+```
+
+## Language guide
+
+### Words
 
 | Word | Meaning | Example |
 |---|---|---|
@@ -68,7 +99,7 @@ npm install -g mawalang
 - **Joining text:** `"Namaste " + name`
 - **Counts as false in a condition:** `abaddam`, `0`, `""` and no value
 
-## Examples
+### Examples
 
 **Recursion**
 
@@ -98,9 +129,9 @@ next()
 cheppu next()
 ```
 
-This prints `2`. There are more programs in [`examples`](examples), including FizzBuzz.
+This prints `2`.
 
-## When something goes wrong
+### When something goes wrong
 
 ```
 Evadra nuvvu? Line 2: 'scor' evaro naaku teliyadu
@@ -117,7 +148,7 @@ Evadra nuvvu? Line 2: 'scor' evaro naaku teliyadu
 | `Orey mawa!` | Dividing by zero |
 | `Inka chaalu mawa!` | A function that never stops calling itself |
 
-## Use it from JavaScript
+### Use it from JavaScript
 
 ```js
 import { run } from 'mawalang';
@@ -127,35 +158,11 @@ run('cheppu "Namaste", 2 + 3', { print: (line) => lines.push(line) });
 console.log(lines); // [ 'Namaste 5' ]
 ```
 
-## How it works
+### Good to know
 
-```
-source code  →  lexer  →  tokens  →  parser  →  syntax tree  →  interpreter  →  output
-```
-
-| File | What is in it |
-|---|---|
-| `src/keywords.js` | All the words of the language |
-| `src/lexer.js` | Splits the source code into tokens |
-| `src/parser.js` | Recursive-descent parser that builds the syntax tree |
-| `src/interpreter.js` | Walks the tree and runs it, with nested scopes |
-| `src/errors.js` | The error messages |
-| `src/repl.js` | The prompt |
-| `bin/mawa.js` | The `mawa` command |
-
-## Development
-
-```
-git clone https://github.com/Kruthin-Raj/mawa-lang.git
-cd mawa-lang
-npm test
-```
-
-To change a word of the language, edit `src/keywords.js`.
-
-## Not included yet
-
-Lists, objects, a `for` loop and reading input from the user.
+- A line break ends a statement. Use `;` to put two on one line.
+- A variable created inside a block cannot be used outside it.
+- Lists, objects, a `for` loop and reading input are not included yet.
 
 ## License
 
